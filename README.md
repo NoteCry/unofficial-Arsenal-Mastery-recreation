@@ -13,7 +13,7 @@ The XP requirements, damage curves, and enemy rebalance are based on the origina
 ## Status
 
 **Version:** 0.1.0  
-**Development status:** Built and simulated.
+**Development status:** Built and simulated. 
 
 ## Features
 
