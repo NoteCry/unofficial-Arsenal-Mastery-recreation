@@ -2,7 +2,7 @@
 
 **Ratchet & Clank 3-style weapon progression (V1–V8) for Ratchet & Clank: Going Commando.**
 
-Arsenal Mastery is a port of the original [Arsenal Mastery mod for RAC-RS](https://github.com/rac-rs), originally developed by rac-rs and released under the MIT License.
+Arsenal Mastery is a port of the original [Arsenal Mastery mod for RAC-RS]([https://github.com/rac-rs](https://github.com/TheZappster99/rac-rs-mods)), originally developed by rac-rs and released under the MIT License.
 
 The mod introduces Ratchet & Clank 3-style weapon leveling to *Going Commando*. Weapons gain experience through the game's existing weapon XP system, which is already saved by the game. This means **no additional save data is required**.
 
