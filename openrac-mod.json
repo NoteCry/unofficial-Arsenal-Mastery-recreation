@@ -1,0 +1,225 @@
+{
+  "format": 2,
+  "id": "rac2-arsenal-mastery",
+  "name": "Arsenal Mastery",
+  "version": "0.1.0",
+  "author": "rac-rs",
+  "description": "Ratchet & Clank 3 style weapon levels for Going Commando. Every weapon grows from V1 to V5 (V8 in Challenge Mode) from the XP the game already gives it: V3 is the game's own upgrade (Lancer -> Heavy Lancer ...), levelled weapons hit harder and enemies are rebalanced to match. The levels come from the weapon XP the game saves itself, so there is no extra save data.",
+  "license": "MIT",
+  "api": "1.29",
+  "multiplayer": "solo",
+  "games": {
+    "rac2": [
+      "ntsc",
+      "ntsc2",
+      "pal"
+    ]
+  },
+  "hooks": [
+    "rac2.level.load",
+    "rac2.weapon.level_up",
+    "rac2.item.upgrade"
+  ],
+  "settings": [
+    {
+      "key": "xp_rate",
+      "name": "XP rate",
+      "type": "float",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 3.0,
+      "step": 0.1,
+      "description": "How fast weapons earn XP (x1.0 = the game's own XP)."
+    },
+    {
+      "key": "level_cap",
+      "name": "Level cap",
+      "type": "choice",
+      "default": "standard",
+      "choices": [
+        {
+          "value": "standard",
+          "name": "V5, V8 in Challenge Mode"
+        },
+        {
+          "value": "all8",
+          "name": "All 8 in the first game"
+        }
+      ],
+      "description": "How high weapons can level. Standard: V1-V5 in the first playthrough, V6-V8 in Challenge Mode. All 8: V4-V8 need less XP, so a much-used weapon reaches V8 before the end of the first game."
+    },
+    {
+      "key": "mega",
+      "name": "Mega weapons",
+      "type": "choice",
+      "default": "keep",
+      "choices": [
+        {
+          "value": "keep",
+          "name": "Keep vendors"
+        },
+        {
+          "value": "level",
+          "name": "Mega and Ultra by level"
+        }
+      ],
+      "description": "Keep vendors: Mega weapons are bought in Challenge Mode as in the game, the weapon keeps its XP and level, and a Mega weapon turns Ultra at V8. Mega and Ultra by level: in Challenge Mode V6 turns the weapon Mega and V8 Ultra (vendors still sell Mega)."
+    },
+    {
+      "key": "scene",
+      "name": "Level-up scene",
+      "type": "choice",
+      "default": "v3",
+      "choices": [
+        {
+          "value": "v3",
+          "name": "Only when the weapon changes"
+        },
+        {
+          "value": "every",
+          "name": "Every level (experimental)"
+        },
+        {
+          "value": "off",
+          "name": "Off"
+        }
+      ],
+      "description": "The game's weapon upgrade scene (blue lightning): only for the levels that change the weapon (V3, Mega, Ultra), for every level-up, or never (the weapon then changes at once, and the XP bar stays full)."
+    },
+    {
+      "key": "panel",
+      "name": "Level-up panel",
+      "type": "bool",
+      "default": true,
+      "description": "A panel with the weapon, its new level and its damage bonus after each level-up."
+    },
+    {
+      "key": "rebalance",
+      "name": "Enemy rebalance",
+      "type": "choice",
+      "default": "standard",
+      "choices": [
+        {
+          "value": "off",
+          "name": "Off"
+        },
+        {
+          "value": "standard",
+          "name": "Standard"
+        },
+        {
+          "value": "hard",
+          "name": "Hard"
+        }
+      ],
+      "description": "Enemies take less damage the further you are in the game, to match your levelled weapons (Standard: up to -20% on Yeedil, Hard: up to -38%; Challenge Mode a bit more)."
+    },
+    {
+      "key": "level_power",
+      "name": "Weapon power from levels",
+      "type": "bool",
+      "default": true,
+      "description": "Levelled weapons hit harder (V2 +25%, V5 +55% on the evolved weapon, V8 x3). The bonus is in the weapon's own damage, so it can make the killing blow."
+    },
+    {
+      "key": "start_level",
+      "name": "Start every weapon at",
+      "type": "choice",
+      "default": "off",
+      "group": "advanced",
+      "choices": [
+        {
+          "value": "off",
+          "name": "Off"
+        },
+        {
+          "value": "v2",
+          "name": "V2"
+        },
+        {
+          "value": "v3",
+          "name": "V3"
+        },
+        {
+          "value": "v4",
+          "name": "V4"
+        },
+        {
+          "value": "v5",
+          "name": "V5"
+        },
+        {
+          "value": "v6",
+          "name": "V6"
+        },
+        {
+          "value": "v7",
+          "name": "V7"
+        },
+        {
+          "value": "v8",
+          "name": "V8"
+        }
+      ],
+      "description": "Sandbox: every weapon you own is at least this level (the XP itself is not changed)."
+    },
+    {
+      "key": "weapon_damage",
+      "name": "Weapon damage",
+      "type": "float",
+      "default": 1.0,
+      "min": 0.25,
+      "max": 4.0,
+      "step": 0.05,
+      "group": "advanced",
+      "description": "Multiplies the damage your weapons and the wrench deal to enemies, on top of the weapon levels and the enemy rebalance."
+    }
+  ],
+  "presets": [
+    {
+      "id": "default",
+      "name": "Default",
+      "values": {
+        "xp_rate": 1.0,
+        "level_cap": "standard",
+        "mega": "keep",
+        "scene": "v3",
+        "panel": true,
+        "rebalance": "standard",
+        "level_power": true,
+        "start_level": "off",
+        "weapon_damage": 1.0
+      }
+    },
+    {
+      "id": "just_xp",
+      "name": "Just the XP",
+      "values": {
+        "xp_rate": 1.0,
+        "level_cap": "standard",
+        "mega": "keep",
+        "scene": "v3",
+        "panel": true,
+        "rebalance": "off",
+        "level_power": false,
+        "start_level": "off",
+        "weapon_damage": 1.0
+      }
+    },
+    {
+      "id": "hard",
+      "name": "Hard",
+      "values": {
+        "xp_rate": 1.0,
+        "level_cap": "standard",
+        "mega": "keep",
+        "scene": "v3",
+        "panel": true,
+        "rebalance": "hard",
+        "level_power": true,
+        "start_level": "off",
+        "weapon_damage": 1.0
+      }
+    }
+  ]
+}
